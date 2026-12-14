@@ -205,20 +205,12 @@ a {
   object-fit: contain;
   opacity: 0.85;
   transform: scale(1);
-  transition:
-    transform 0.6s var(--ease),
-    opacity 0.4s var(--ease);
+  transition: transform 0.6s var(--ease);
 }
 
+/* Unused overlay: hover only zooms the photo, with no change of colour. */
 .zoom-card__mask {
-  position: absolute;
-  inset: 0;
-  background: var(--scrim);
-  opacity: 0;
-  transform: scale(1);
-  transition:
-    transform 0.6s var(--ease),
-    opacity 0.4s var(--ease);
+  display: none;
 }
 
 /* Label rests in the corner on touch screens; with a mouse it shows, centred, on hover. */
@@ -237,13 +229,6 @@ a {
 .zoom-card:hover .zoom-card__img,
 .zoom-card:focus-visible .zoom-card__img {
   transform: scale(1.1);
-  opacity: 1;
-}
-
-.zoom-card:hover .zoom-card__mask,
-.zoom-card:focus-visible .zoom-card__mask {
-  transform: scale(1.1);
-  opacity: 1;
 }
 
 .zoom-card:active .zoom-card__img {

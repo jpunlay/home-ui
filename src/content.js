@@ -81,6 +81,38 @@ export const sections = [
   { id: 'life', label: 'life', title: 'Life', image: alpaca, row: 'bottom', paragraphs: [LOREM, LOREM, LOREM] },
 ];
 
+/** Work history, from LinkedIn. Newest first. */
+export const experience = [
+  {
+    company: 'Optum',
+    roles: [
+      { title: 'Lead Software Engineer', dates: 'Mar 2023 – present', place: 'Raleigh-Durham, NC' },
+      { title: 'Senior Software Engineer', dates: 'Nov 2020 – Mar 2023', place: 'Raleigh, NC' },
+      { title: 'Software Developer', dates: 'Jun 2017 – Nov 2020', place: 'Raleigh-Durham, NC' },
+      { title: 'Software Engineer Intern', dates: 'May – Jul 2016', place: 'Greenville, SC' },
+    ],
+  },
+];
+
+/** Skills from LinkedIn, grouped. */
+export const skills = [
+  { group: 'Languages', items: ['Java', 'TypeScript', 'JavaScript'] },
+  { group: 'Frameworks', items: ['Spring Boot', 'Spring Framework', 'React', 'React Native', 'Node.js'] },
+  { group: 'Architecture', items: ['Microservices', 'REST APIs', 'Event-driven systems', 'Systems design'] },
+  {
+    group: 'Cloud and data',
+    items: ['Microsoft Azure', 'Kubernetes', 'OpenShift', 'Terraform', 'Apache Kafka', 'MongoDB', 'Serverless', 'CI/CD'],
+  },
+];
+
+export const education = [
+  {
+    school: 'University of South Carolina Beaufort',
+    field: 'Computational Science (Engineering), with honors',
+    dates: '2014 – 2017',
+  },
+];
+
 export const socials = [
   { name: 'Instagram', icon: 'instagram', href: 'https://www.instagram.com/jesuspunlay' },
   { name: 'Facebook', icon: 'facebook', href: 'https://www.facebook.com/jesuspunlay' },

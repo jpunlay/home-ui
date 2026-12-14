@@ -34,5 +34,7 @@ describe('App', () => {
     expect(dialog).toHaveTextContent('Projects');
     expect(dialog).toHaveTextContent('noroom');
     expect(dialog).toHaveTextContent('FCSpot');
+    expect(dialog).toHaveTextContent('Lead Software Engineer');
+    expect(dialog).toHaveTextContent('University of South Carolina Beaufort');
   });
 });

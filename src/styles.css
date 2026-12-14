@@ -1,6 +1,7 @@
 /* Hallmark · checked: 2026-12-13 · genre: editorial (inferred)
  * floor: 1 FAIL kept by the owner (62: card labels show only on hover, by request) · fixed: 10 (7a, 7b, 20, 26b, 34, 40, 48, 50, 63, F3) · structural: 3 printed (44b, 44c, 77)
  * built: the project · redesign: polish · v2.0.0 */
+/* Hallmark · waive 7b · the page, the cards and the section banners are pure black · the card photographs are shot on pure black and the owner wants the cards to blend into the page */
 /* Hallmark · waive 39b · each zoom-card button is a whole photograph tile, 300px and taller, not a text control · the cards open the portfolio's five sections */
 /* Hallmark · dismissed 11 · the photo zooming inside its card on hover is this portfolio's signature since its first version, and the owner asked to keep the zooming cards */
 
@@ -12,8 +13,8 @@
  */
 
 :root {
-  /* Near-black with a faint warm cast, so the stage is not a flat #000. */
-  --bg: #070706;
+  /* Pure black, matching the black the card photographs are shot on. */
+  --bg: #000;
   --surface: #0f0e0d;
   --surface-2: #181716;
   --line: #2a2826;
@@ -172,7 +173,7 @@ a {
   padding: 0;
   border: 0;
   border-radius: var(--radius);
-  background: var(--surface);
+  background: var(--bg);
   color: var(--text);
   cursor: pointer;
   isolation: isolate;
@@ -264,7 +265,7 @@ a {
   height: clamp(180px, 34vh, 360px);
   overflow: hidden;
   border-radius: var(--radius);
-  background: var(--surface);
+  background: var(--bg);
   display: flex;
   align-items: flex-end;
   padding: 1.5rem;

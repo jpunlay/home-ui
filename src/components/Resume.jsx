@@ -22,7 +22,7 @@ export function Resume({ show, onClose }) {
         <div>
           <Modal.Title id="resume-title">Jesus Punlay</Modal.Title>
           <p className="resume__contact">
-            (123)456-7890 | jpunlay@gmail.com | 101 main stareet; Knightdale, NC; 27545
+            (843) 290-8539 | jpunlay@gmail.com | 2452 Gordal Trail, New Hill, NC 27562
           </p>
         </div>
       </Modal.Header>

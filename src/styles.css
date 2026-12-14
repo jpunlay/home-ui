@@ -169,7 +169,8 @@ a {
 .zoom-card {
   position: relative;
   display: block;
-  overflow: hidden;
+  /* No clipping: the photo zooms past the card's edges, over the black page. */
+  overflow: visible;
   padding: 0;
   border: 0;
   border-radius: var(--radius);
@@ -177,6 +178,12 @@ a {
   color: var(--text);
   cursor: pointer;
   isolation: isolate;
+}
+
+/* The zooming card sits above its neighbours while it is bigger than its slot. */
+.zoom-card:hover,
+.zoom-card:focus-visible {
+  z-index: 1;
 }
 
 .zoom-card--top {
@@ -207,7 +214,10 @@ a {
   inset: 0;
   background: var(--scrim);
   opacity: 0;
-  transition: opacity 0.4s var(--ease);
+  transform: scale(1);
+  transition:
+    transform 0.6s var(--ease),
+    opacity 0.4s var(--ease);
 }
 
 /* Label rests in the corner on touch screens; with a mouse it shows, centred, on hover. */
@@ -231,6 +241,7 @@ a {
 
 .zoom-card:hover .zoom-card__mask,
 .zoom-card:focus-visible .zoom-card__mask {
+  transform: scale(1.1);
   opacity: 1;
 }
 

@@ -1,0 +1,604 @@
+/*
+ * jpunlay home-ui
+ * Black stage, grey type, terminal prompts (“> about”) and image cards that
+ * zoom on hover and zoom open into their section. Motion is transform and
+ * opacity only, with a prefers-reduced-motion fallback.
+ */
+
+:root {
+  --bg: #000;
+  --surface: #0d0d0d;
+  --surface-2: #161616;
+  --line: #262626;
+  --text: #e6e6e6;
+  --muted: #999;
+  --faint: #6b6b6b;
+  --accent: #fff;
+
+  --font-body: 'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+
+  --gutter: clamp(1rem, 6vw, 8%);
+  --gap: clamp(0.75rem, 1.6vw, 1.25rem);
+  --radius: 4px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: var(--text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.app {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.stage {
+  flex: 1;
+  padding: 0 var(--gutter);
+}
+
+/* The “> label” prompt used on cards, banners and modal titles. */
+.prompt {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.prompt::before {
+  content: '> ';
+  color: var(--muted);
+}
+
+/* ---------- Top nav ---------- */
+
+.topnav {
+  padding: 1rem var(--gutter);
+  font-size: 0.85rem;
+}
+
+.topnav__brand {
+  display: inline-flex;
+  padding: 0;
+  opacity: 0.9;
+  transition: opacity 0.2s var(--ease);
+}
+
+.topnav__brand:hover {
+  opacity: 1;
+}
+
+.topnav__brand img {
+  display: block;
+  height: 32px;
+  width: auto;
+}
+
+.topnav .nav-link {
+  background: none;
+  border: 0;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  padding-inline: 0.75rem;
+}
+
+.topnav .nav-link:hover,
+.topnav .nav-link:focus-visible {
+  color: var(--text);
+}
+
+.topnav__repo {
+  color: var(--muted);
+  padding: 0.5rem;
+}
+
+.topnav__repo:hover {
+  color: var(--text);
+}
+
+/* ---------- Zooming cards ---------- */
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--gap);
+}
+
+.zoom-card {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  isolation: isolate;
+}
+
+.zoom-card--top {
+  grid-column: span 3;
+  aspect-ratio: 16 / 9;
+}
+
+.zoom-card--bottom {
+  grid-column: span 2;
+  aspect-ratio: 4 / 3;
+}
+
+.zoom-card__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.85;
+  transform: scale(1);
+  transition:
+    transform 0.6s var(--ease),
+    opacity 0.4s var(--ease);
+}
+
+.zoom-card__mask {
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 0.6);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+}
+
+/* Label rests in the corner and moves to the centre when the card zooms. */
+.zoom-card__label {
+  position: absolute;
+  left: 1rem;
+  bottom: 0.85rem;
+  font-size: 0.9rem;
+  color: var(--text);
+  text-shadow: 0 0 12px rgb(0 0 0 / 0.9);
+  transition:
+    transform 0.4s var(--ease),
+    opacity 0.4s var(--ease);
+}
+
+.zoom-card:hover .zoom-card__img,
+.zoom-card:focus-visible .zoom-card__img {
+  transform: scale(1.1);
+  opacity: 1;
+}
+
+.zoom-card:hover .zoom-card__mask,
+.zoom-card:focus-visible .zoom-card__mask {
+  opacity: 1;
+}
+
+.zoom-card:active .zoom-card__img {
+  transform: scale(1.04);
+}
+
+@media (hover: hover) {
+  .zoom-card__label {
+    left: 50%;
+    bottom: 50%;
+    transform: translate(-50%, 50%);
+    opacity: 0;
+    font-size: 1rem;
+  }
+
+  .zoom-card:hover .zoom-card__label,
+  .zoom-card:focus-visible .zoom-card__label {
+    opacity: 1;
+  }
+}
+
+/* ---------- Opened section ---------- */
+
+.detail {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.detail__banner {
+  position: relative;
+  height: clamp(180px, 34vh, 360px);
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--surface);
+  display: flex;
+  align-items: flex-end;
+  padding: 1.5rem;
+}
+
+.detail__banner-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.detail__banner-mask {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.75), rgb(0 0 0 / 0.25));
+}
+
+.detail__title {
+  position: relative;
+  margin: 0;
+  font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+}
+
+.detail__back {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.5);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  transition: background 0.2s var(--ease);
+}
+
+.detail__back:hover {
+  background: rgb(0 0 0 / 0.8);
+}
+
+.detail__body {
+  padding: clamp(1.5rem, 4vw, 3rem) 0;
+}
+
+.prose {
+  max-width: 68ch;
+  margin: 0 auto;
+  color: #cfcfcf;
+  line-height: 1.75;
+  text-align: justify;
+  hyphens: auto;
+}
+
+.detail__sign {
+  display: block;
+  width: min(100%, 900px);
+  margin: 0 auto 1rem;
+  /* sign.jpg is white on black: screen blends it into the page */
+  mix-blend-mode: screen;
+}
+
+/* Sections open with a zoom; the content fades up after the banner. */
+@media (prefers-reduced-motion: no-preference) {
+  .detail__body,
+  .detail__sign {
+    animation: rise 0.5s 0.15s var(--ease) both;
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: 0.45s;
+    animation-timing-function: var(--ease);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* ---------- Hello World: projects ---------- */
+
+.projects {
+  display: grid;
+  gap: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.projects__intro {
+  max-width: 60ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  padding-top: clamp(2rem, 5vw, 3rem);
+  border-top: 1px solid var(--line);
+  line-height: 1.7;
+}
+
+.project:not(:has(.project__shot)) .project__text {
+  max-width: 72ch;
+}
+
+.project:has(.project__shot) {
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: start;
+}
+
+.project__head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.project__icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 13px;
+  flex: none;
+}
+
+.project__name {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.project__tagline {
+  margin: 0;
+  color: var(--muted);
+}
+
+.project__meta {
+  margin: 0 0 0.75rem;
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.project__highlights {
+  margin: 0 0 1.25rem;
+  padding-left: 1.1rem;
+  color: #cfcfcf;
+}
+
+.project__highlights li + li {
+  margin-top: 0.4rem;
+}
+
+.project__stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.project__stack li {
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.project__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin: 0;
+}
+
+.project__links a {
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  text-decoration: none;
+  border-bottom: 1px solid var(--faint);
+  transition: border-color 0.2s var(--ease);
+}
+
+.project__links a:hover {
+  border-color: var(--text);
+}
+
+.project__shot {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.project__shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.6s var(--ease);
+}
+
+.project__shot:hover img {
+  transform: scale(1.04);
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+  padding: 2rem var(--gutter) 1.5rem;
+  text-align: center;
+}
+
+.footer__socials {
+  display: flex;
+  justify-content: center;
+  gap: 0.25rem;
+  margin: 0 0 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.footer__socials a {
+  display: inline-flex;
+  padding: 0.6rem;
+  color: var(--muted);
+  transition: color 0.2s var(--ease);
+}
+
+.footer__socials a:hover {
+  color: var(--text);
+}
+
+.footer__note {
+  margin: 0;
+  color: var(--faint);
+  font-size: 0.75rem;
+}
+
+/* ---------- Modals (resume, feedback) ---------- */
+
+.sheet {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.sheet .modal-header,
+.sheet .modal-footer {
+  border-color: var(--line);
+}
+
+.sheet .form-control {
+  background: var(--surface-2);
+  border-color: var(--line);
+  color: var(--text);
+}
+
+.sheet .form-control:focus {
+  background: var(--surface-2);
+  border-color: var(--muted);
+  box-shadow: none;
+  color: var(--text);
+}
+
+.sheet__hint {
+  display: block;
+  margin-top: 0.75rem;
+  color: var(--faint);
+}
+
+.resume__contact {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.resume {
+  line-height: 1.7;
+}
+
+.resume h2 {
+  margin: 2rem 0 0.75rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.resume h3 {
+  margin: 1.25rem 0 0.25rem;
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+.resume__item ul {
+  margin-bottom: 0.5rem;
+}
+
+.resume__muted {
+  color: var(--muted);
+  font-weight: 300;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 60rem) {
+  .project:has(.project__shot) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project__shot {
+    max-width: 420px;
+  }
+}
+
+@media (max-width: 40rem) {
+  .zoom-card--top,
+  .zoom-card--bottom {
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 9;
+  }
+
+  .prose {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Download on the resume prints just the resume. */
+@media print {
+  body.modal-open .app,
+  .modal-backdrop,
+  .modal-footer,
+  .btn-close {
+    display: none !important;
+  }
+
+  .modal,
+  .modal-dialog,
+  .modal-content,
+  .modal-body {
+    position: static !important;
+    max-width: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+    background: #fff !important;
+    color: #000 !important;
+    border: 0 !important;
+  }
+
+  .resume__muted,
+  .resume__contact,
+  .resume a {
+    color: #333 !important;
+  }
+}

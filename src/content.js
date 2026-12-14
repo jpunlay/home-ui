@@ -67,6 +67,20 @@ export const projects = [
   },
 ];
 
+/** The About section, in my own words. */
+const ABOUT = [
+  'I’m Jesus, a lead software engineer at Optum in the Raleigh-Durham area. I studied ' +
+    'computational science at the University of South Carolina Beaufort, interned at Optum in ' +
+    '2016 and have been there ever since, working my way from developer to lead on Java, ' +
+    'TypeScript and cloud systems on Azure.',
+  'Outside work I build my own products, start to finish: the design, the iOS and web apps, ' +
+    'the backend, payments and launch. noroom is a private chat app where a room and every ' +
+    'message in it disappear when its timer runs out. FCSpot runs a soccer club from one app, ' +
+    'with an AI assistant called Spot. Right now I’m most interested in React Native and Go.',
+  'If you’d like to work together or just say hello, send me a note with the feedback button ' +
+    'up top, or find me on LinkedIn.',
+];
+
 /**
  * The home page cards. `row` places it: the first two cards share the
  * top row, the other three the bottom row. `light` evens out the photos'
@@ -76,7 +90,7 @@ export const projects = [
 export const sections = [
   { id: 'projects', label: 'Hello World', title: 'Hello World', image: bulb, light: 1.25, row: 'top' },
   { id: 'hobbies', label: 'hobbies', title: 'Hobbies', image: tri, light: 1.35, row: 'top', paragraphs: [LOREM, LOREM, LOREM] },
-  { id: 'about', label: 'about', title: 'About', image: bear, light: 0.8, row: 'bottom', paragraphs: [LOREM, LOREM, LOREM] },
+  { id: 'about', label: 'about', title: 'About', image: bear, light: 0.8, row: 'bottom', paragraphs: ABOUT },
   { id: 'articles', label: 'articles', title: 'Articles', image: ph, row: 'bottom', paragraphs: [LOREM, LOREM, LOREM] },
   { id: 'life', label: 'life', title: 'Life', image: alpaca, row: 'bottom', paragraphs: [LOREM, LOREM, LOREM] },
 ];

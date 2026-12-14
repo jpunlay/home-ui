@@ -81,6 +81,19 @@ const ABOUT = [
     'up top, or find me on LinkedIn.',
 ];
 
+/** The Life section. */
+const LIFE = [
+  'I was born in Lima, Peru, and finished secondary school there. I grew up playing soccer ' +
+    'and always liked math and computers. Honestly, I didn’t do great in school, but it made ' +
+    'me who I am today.',
+  'I spent eight years in Bluffton, South Carolina, where I went to USC Beaufort. I got ' +
+    'married in 2015, and today we live in New Hill, North Carolina, with our three kids, ' +
+    'Gabriel, Noah and Abigail, and our dog, Hazel.',
+  'I still play soccer with friends, and nothing beats watching my kids play the sport I ' +
+    'love. The rest of my time goes to cars, video games, a mid-shelf bourbon, a great burger ' +
+    'and cheesecake.',
+];
+
 /**
  * The home page cards. `row` places it: the first two cards share the
  * top row, the other three the bottom row. `light` evens out the photos'
@@ -92,7 +105,7 @@ export const sections = [
   { id: 'hobbies', label: 'hobbies', title: 'Hobbies', image: tri, light: 1.35, row: 'top', paragraphs: [LOREM, LOREM, LOREM] },
   { id: 'about', label: 'about', title: 'About', image: bear, light: 0.8, row: 'bottom', paragraphs: ABOUT },
   { id: 'articles', label: 'articles', title: 'Articles', image: ph, row: 'bottom', paragraphs: [LOREM, LOREM, LOREM] },
-  { id: 'life', label: 'life', title: 'Life', image: alpaca, row: 'bottom', paragraphs: [LOREM, LOREM, LOREM] },
+  { id: 'life', label: 'life', title: 'Life', image: alpaca, row: 'bottom', paragraphs: LIFE },
 ];
 
 /** The resume's opening paragraph. */

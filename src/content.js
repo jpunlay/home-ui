@@ -69,12 +69,14 @@ export const projects = [
 
 /**
  * The home page cards. `row` places it: the first two cards share the
- * top row, the other three the bottom row.
+ * top row, the other three the bottom row. `light` evens out the photos'
+ * brightness (1 = as shot), measured so each subject's highlights land
+ * near the skull's and the alpaca's.
  */
 export const sections = [
-  { id: 'projects', label: 'Hello World', title: 'Hello World', image: bulb, row: 'top' },
-  { id: 'hobbies', label: 'hobbies', title: 'Hobbies', image: tri, row: 'top', paragraphs: [LOREM, LOREM, LOREM] },
-  { id: 'about', label: 'about', title: 'About', image: bear, row: 'bottom', paragraphs: [LOREM, LOREM, LOREM] },
+  { id: 'projects', label: 'Hello World', title: 'Hello World', image: bulb, light: 1.25, row: 'top' },
+  { id: 'hobbies', label: 'hobbies', title: 'Hobbies', image: tri, light: 1.35, row: 'top', paragraphs: [LOREM, LOREM, LOREM] },
+  { id: 'about', label: 'about', title: 'About', image: bear, light: 0.8, row: 'bottom', paragraphs: [LOREM, LOREM, LOREM] },
   { id: 'articles', label: 'articles', title: 'Articles', image: ph, row: 'bottom', paragraphs: [LOREM, LOREM, LOREM] },
   { id: 'life', label: 'life', title: 'Life', image: alpaca, row: 'bottom', paragraphs: [LOREM, LOREM, LOREM] },
 ];

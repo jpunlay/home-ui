@@ -15,7 +15,7 @@ export function CardGrid({ sections, onOpen }) {
             className="zoom-card__img"
             src={s.image}
             alt=""
-            style={{ viewTransitionName: `card-${s.id}` }}
+            style={{ viewTransitionName: `card-${s.id}`, '--photo-light': s.light ?? 1 }}
           />
           <span className="zoom-card__mask" aria-hidden="true" />
           <span className="zoom-card__label prompt">{s.label}</span>

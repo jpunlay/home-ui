@@ -20,7 +20,7 @@ export function SectionDetail({ section, onClose }) {
           className="detail__banner-img"
           src={section.image}
           alt=""
-          style={{ viewTransitionName: `card-${section.id}` }}
+          style={{ viewTransitionName: `card-${section.id}`, '--photo-light': section.light ?? 1 }}
         />
         <span className="detail__banner-mask" aria-hidden="true" />
         <h1 id="detail-title" className="detail__title prompt">

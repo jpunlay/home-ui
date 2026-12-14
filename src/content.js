@@ -24,7 +24,7 @@ export const projects = [
     icon: noroomIcon,
     screenshot: noroomShot,
     role: 'Founder & engineer',
-    platforms: 'iOS · Web',
+    platforms: 'iOS and web',
     summary:
       'Expiring, accountless, end-to-end encrypted chat rooms. Open a room, pick how long it ' +
       'lasts, from an hour to a week, and share the link. No account, email or phone number. ' +
@@ -48,7 +48,7 @@ export const projects = [
     tagline: 'Your soccer club, in one place.',
     icon: fcspotIcon,
     role: 'Founder & engineer',
-    platforms: 'iOS · Android beta',
+    platforms: 'iOS, Android in beta',
     summary:
       'An app for running a soccer club: schedule games, see who’s coming, manage the roster ' +
       'and chat with your players, or just ask Spot, the AI club assistant. Simple enough for ' +

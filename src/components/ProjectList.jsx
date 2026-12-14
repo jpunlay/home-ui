@@ -21,7 +21,8 @@ export function ProjectList() {
               </div>
             </div>
             <p className="project__meta">
-              {p.role} · {p.platforms}
+              <span>{p.role}</span>
+              <span>{p.platforms}</span>
             </p>
             <p>{p.summary}</p>
             <ul className="project__highlights">
@@ -37,7 +38,7 @@ export function ProjectList() {
             <p className="project__links">
               {p.links.map((l) => (
                 <a key={l.href} href={l.href} target="_blank" rel="noreferrer">
-                  {l.label} <span aria-hidden="true">↗</span>
+                  {l.label}
                 </a>
               ))}
             </p>

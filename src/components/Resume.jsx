@@ -32,18 +32,16 @@ export function Resume({ show, onClose }) {
         <h2>Projects</h2>
         {projects.map((p) => (
           <section key={p.id} className="resume__item">
-            <h3>
-              {p.name} <span className="resume__muted">· {p.tagline}</span>
-            </h3>
-            <p className="resume__muted">
-              {p.role} · {p.platforms} ·{' '}
-              {p.links.map((l, i) => (
-                <span key={l.href}>
-                  {i > 0 && ' · '}
-                  <a href={l.href} target="_blank" rel="noreferrer">
-                    {l.label}
-                  </a>
-                </span>
+            <h3>{p.name}</h3>
+            <p className="resume__muted resume__tagline">{p.tagline}</p>
+            <p className="resume__muted resume__meta">
+              <span>
+                {p.role}, {p.platforms}
+              </span>
+              {p.links.map((l) => (
+                <a key={l.href} href={l.href} target="_blank" rel="noreferrer">
+                  {l.label}
+                </a>
               ))}
             </p>
             <ul>
@@ -51,7 +49,7 @@ export function Resume({ show, onClose }) {
                 <li key={h}>{h}</li>
               ))}
             </ul>
-            <p className="resume__muted">{p.stack.join(' · ')}</p>
+            <p className="resume__muted">{p.stack.join(', ')}</p>
           </section>
         ))}
 

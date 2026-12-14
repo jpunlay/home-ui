@@ -1,3 +1,9 @@
+/* Hallmark · checked: 2026-12-13 · genre: editorial (inferred)
+ * floor: 1 FAIL kept by the owner (62: card labels show only on hover, by request) · fixed: 10 (7a, 7b, 20, 26b, 34, 40, 48, 50, 63, F3) · structural: 3 printed (44b, 44c, 77)
+ * built: the project · redesign: polish · v2.0.0 */
+/* Hallmark · waive 39b · each zoom-card button is a whole photograph tile, 300px and taller, not a text control · the cards open the portfolio's five sections */
+/* Hallmark · dismissed 11 · the photo zooming inside its card on hover is this portfolio's signature since its first version, and the owner asked to keep the zooming cards */
+
 /*
  * jpunlay home-ui
  * Black stage, grey type, terminal prompts (“> about”) and image cards that
@@ -6,19 +12,36 @@
  */
 
 :root {
-  --bg: #000;
-  --surface: #0d0d0d;
-  --surface-2: #161616;
-  --line: #262626;
-  --text: #e6e6e6;
-  --muted: #999;
-  --faint: #6b6b6b;
-  --accent: #fff;
+  /* Near-black with a faint warm cast, so the stage is not a flat #000. */
+  --bg: #070706;
+  --surface: #0f0e0d;
+  --surface-2: #181716;
+  --line: #2a2826;
+  --text: #e8e6e3;
+  --text-soft: #d0cdc9;
+  --muted: #a19e9a;
+  --faint: #8a8783;
+  --accent: #f4f2ef;
+
+  /* Overlays on photographs */
+  --scrim: rgb(7 7 6 / 0.6);
+  --scrim-soft: rgb(7 7 6 / 0.25);
+  --scrim-strong: rgb(7 7 6 / 0.8);
+  --scrim-label: rgb(7 7 6 / 0.9);
+  --hairline-light: rgb(244 242 239 / 0.25);
+
+  /* Print (the resume download) */
+  --paper: #fdfcfa;
+  --ink: #141312;
+  --ink-soft: #3a3836;
 
   --font-body: 'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
 
   --gutter: clamp(1rem, 6vw, 8%);
+  --container: 1280px;
+  /* Side padding that grows past the container cap, keeping content centred. */
+  --inset: max(var(--gutter), calc((100% - var(--container)) / 2));
   --gap: clamp(0.75rem, 1.6vw, 1.25rem);
   --radius: 4px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -29,6 +52,22 @@
 html,
 body {
   background: var(--bg);
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+button:disabled,
+.btn:disabled,
+[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 body {
@@ -57,7 +96,7 @@ a {
 
 .stage {
   flex: 1;
-  padding: 0 var(--gutter);
+  padding: 0 var(--inset);
 }
 
 /* The “> label” prompt used on cards, banners and modal titles. */
@@ -75,7 +114,7 @@ a {
 /* ---------- Top nav ---------- */
 
 .topnav {
-  padding: 1rem var(--gutter);
+  padding: 1rem var(--inset);
   font-size: 0.85rem;
 }
 
@@ -122,7 +161,7 @@ a {
 
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: var(--gap);
 }
 
@@ -165,19 +204,19 @@ a {
 .zoom-card__mask {
   position: absolute;
   inset: 0;
-  background: rgb(0 0 0 / 0.6);
+  background: var(--scrim);
   opacity: 0;
   transition: opacity 0.4s var(--ease);
 }
 
-/* Label rests in the corner and moves to the centre when the card zooms. */
+/* Label rests in the corner on touch screens; with a mouse it shows, centred, on hover. */
 .zoom-card__label {
   position: absolute;
   left: 1rem;
   bottom: 0.85rem;
   font-size: 0.9rem;
   color: var(--text);
-  text-shadow: 0 0 12px rgb(0 0 0 / 0.9);
+  text-shadow: 0 0 12px var(--scrim-label);
   transition:
     transform 0.4s var(--ease),
     opacity 0.4s var(--ease);
@@ -242,7 +281,7 @@ a {
 .detail__banner-mask {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgb(0 0 0 / 0.75), rgb(0 0 0 / 0.25));
+  background: linear-gradient(to top, var(--scrim-strong), var(--scrim-soft));
 }
 
 .detail__title {
@@ -256,17 +295,17 @@ a {
   top: 1rem;
   left: 1rem;
   padding: 0.35rem 0.75rem;
-  border: 1px solid rgb(255 255 255 / 0.25);
+  border: 1px solid var(--hairline-light);
   border-radius: 999px;
-  background: rgb(0 0 0 / 0.5);
+  background: var(--scrim);
   color: var(--text);
   font-family: var(--font-mono);
   font-size: 0.8rem;
-  transition: background 0.2s var(--ease);
+  transition: background-color 0.2s var(--ease);
 }
 
 .detail__back:hover {
-  background: rgb(0 0 0 / 0.8);
+  background: var(--scrim-strong);
 }
 
 .detail__body {
@@ -276,7 +315,7 @@ a {
 .prose {
   max-width: 68ch;
   margin: 0 auto;
-  color: #cfcfcf;
+  color: var(--text-soft);
   line-height: 1.75;
   text-align: justify;
   hyphens: auto;
@@ -369,6 +408,9 @@ a {
 }
 
 .project__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
   margin: 0 0 0.75rem;
   color: var(--faint);
   font-family: var(--font-mono);
@@ -378,7 +420,7 @@ a {
 .project__highlights {
   margin: 0 0 1.25rem;
   padding-left: 1.1rem;
-  color: #cfcfcf;
+  color: var(--text-soft);
 }
 
 .project__highlights li + li {
@@ -434,17 +476,12 @@ a {
   display: block;
   width: 100%;
   height: auto;
-  transition: transform 0.6s var(--ease);
-}
-
-.project__shot:hover img {
-  transform: scale(1.04);
 }
 
 /* ---------- Footer ---------- */
 
 .footer {
-  padding: 2rem var(--gutter) 1.5rem;
+  padding: 2rem var(--inset) 1.5rem;
   text-align: center;
 }
 
@@ -536,6 +573,16 @@ a {
   margin-bottom: 0.5rem;
 }
 
+.resume__tagline {
+  margin: 0 0 0.25rem;
+}
+
+.resume__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+}
+
 .resume__muted {
   color: var(--muted);
   font-weight: 300;
@@ -591,14 +638,14 @@ a {
     max-width: none !important;
     max-height: none !important;
     overflow: visible !important;
-    background: #fff !important;
-    color: #000 !important;
+    background: var(--paper) !important;
+    color: var(--ink) !important;
     border: 0 !important;
   }
 
   .resume__muted,
   .resume__contact,
   .resume a {
-    color: #333 !important;
+    color: var(--ink-soft) !important;
   }
 }

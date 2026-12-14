@@ -1,12 +1,6 @@
 import Modal from 'react-bootstrap/Modal';
 import Button from 'react-bootstrap/Button';
-import { education, experience, projects, skills } from '../content.js';
-
-const LOREM =
-  'Ipsum molestiae natus adipisci modi eligendi? Debitis amet quae unde commodi aspernatur ' +
-  'enim, consectetur. Cumque deleniti temporibus ipsam atque a dolores quisquam quisquam ' +
-  'adipisci possimus laboriosam. Quibusdam facilis doloribus debitis! Sit quasi quod accusamus ' +
-  'eos quod.';
+import { education, experience, projects, resumeSummary, skills } from '../content.js';
 
 export function Resume({ show, onClose }) {
   return (
@@ -27,7 +21,7 @@ export function Resume({ show, onClose }) {
         </div>
       </Modal.Header>
       <Modal.Body className="resume">
-        <p>{LOREM}</p>
+        <p className="resume__summary">{resumeSummary}</p>
 
         <h2>Projects</h2>
         {projects.map((p) => (

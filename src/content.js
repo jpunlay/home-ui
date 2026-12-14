@@ -81,6 +81,14 @@ export const sections = [
   { id: 'life', label: 'life', title: 'Life', image: alpaca, row: 'bottom', paragraphs: [LOREM, LOREM, LOREM] },
 ];
 
+/** The resume's opening paragraph. */
+export const resumeSummary =
+  'Lead software engineer at Optum in the Raleigh-Durham area, with nearly ten years there, ' +
+  'from intern to lead. Builds full-stack and backend systems in Java, Spring Boot, ' +
+  'TypeScript, React and Node, on Azure with Kubernetes, Terraform and Kafka. Outside work, ' +
+  'designed, built and launched two products end to end: noroom, an end-to-end encrypted ' +
+  'chat app for iOS and the web, and FCSpot, a soccer club app with an AI assistant.';
+
 /** Work history, from LinkedIn. Newest first. */
 export const experience = [
   {
@@ -103,6 +111,7 @@ export const skills = [
     group: 'Cloud and data',
     items: ['Microsoft Azure', 'Kubernetes', 'OpenShift', 'Terraform', 'Apache Kafka', 'MongoDB', 'Serverless', 'CI/CD'],
   },
+  { group: 'AI tools', items: ['Claude Code (AI-assisted development)'] },
 ];
 
 export const education = [

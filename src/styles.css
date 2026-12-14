@@ -584,6 +584,11 @@ a {
   gap: 0.25rem 1.25rem;
 }
 
+.resume__summary {
+  max-width: 72ch;
+  color: var(--text-soft);
+}
+
 .resume__roles {
   margin: 0;
   padding: 0;

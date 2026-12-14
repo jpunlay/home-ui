@@ -25,10 +25,10 @@
   --accent: #f4f2ef;
 
   /* Overlays on photographs */
-  --scrim: rgb(7 7 6 / 0.6);
-  --scrim-soft: rgb(7 7 6 / 0.25);
-  --scrim-strong: rgb(7 7 6 / 0.8);
-  --scrim-label: rgb(7 7 6 / 0.9);
+  --scrim: rgb(0 0 0 / 0.6);
+  --scrim-soft: rgb(0 0 0 / 0.25);
+  --scrim-strong: rgb(0 0 0 / 0.8);
+  --scrim-label: rgb(0 0 0 / 0.9);
   --hairline-light: rgb(244 242 239 / 0.25);
 
   /* Print (the resume download) */

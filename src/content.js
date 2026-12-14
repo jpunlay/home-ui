@@ -83,14 +83,14 @@ const ABOUT = [
 
 /** The Life section. */
 const LIFE = [
-  'I was born in Lima, Peru, and finished secondary school there. I grew up playing soccer ' +
-    'and always liked math and computers. Honestly, I didn’t do great in school, but it made ' +
-    'me who I am today.',
-  'I spent eight years in Bluffton, South Carolina, where I went to USC Beaufort. I got ' +
-    'married in 2015, and today we live in New Hill, North Carolina, with our three kids, ' +
-    'Gabriel, Noah and Abigail, and our dog, Hazel.',
-  'I still play soccer with friends, and nothing beats watching my kids play the sport I ' +
-    'love. The rest of my time goes to cars, video games, a mid-shelf bourbon, a great burger ' +
+  'Born in Lima, Peru, where I finished secondary school. Grew up playing soccer and always ' +
+    'liked math and computers. Honestly, school wasn’t my strong suit, but it made me who I am ' +
+    'today.',
+  'Spent eight years in Bluffton, South Carolina, and went to USC Beaufort there. Got married ' +
+    'in 2015, and today we live in New Hill, North Carolina, with our three kids, Gabriel, Noah ' +
+    'and Abigail, and our dog, Hazel.',
+  'Still playing soccer with friends, and nothing beats watching my kids play the sport I ' +
+    'love. The rest of the time goes to cars, video games, a mid-shelf bourbon, a great burger ' +
     'and cheesecake.',
 ];
 

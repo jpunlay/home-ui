@@ -18,7 +18,10 @@ Needs Node 22 or newer (`.nvmrc`).
 | `npm run preview` | Serve the production build locally |
 | `npm test` | Vitest + Testing Library |
 | `npm run lint` | ESLint |
-| `npm run deploy` | Build and publish `dist/` to the `gh-pages` branch |
+| `npm run deploy` | Build and publish `dist/` to the `gh-pages` branch by hand |
+
+Every push to `main` deploys on its own: CI lints, tests and builds, then publishes `dist/`
+to `gh-pages`. `npm run deploy` is only needed to publish from your machine.
 
 ## Where things live
 

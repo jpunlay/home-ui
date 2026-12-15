@@ -20,7 +20,7 @@ export const projects = [
   {
     id: 'noroom',
     name: 'noroom',
-    tagline: 'Private rooms that disappear.',
+    tagline: 'Private rooms that disappear',
     icon: noroomIcon,
     screenshot: noroomShot,
     role: 'Founder & engineer',
@@ -45,7 +45,7 @@ export const projects = [
   {
     id: 'fcspot',
     name: 'FCSpot',
-    tagline: 'Your soccer club, in one place.',
+    tagline: 'Your soccer club, in one place',
     icon: fcspotIcon,
     role: 'Founder & engineer',
     platforms: 'iOS, Android in beta',
